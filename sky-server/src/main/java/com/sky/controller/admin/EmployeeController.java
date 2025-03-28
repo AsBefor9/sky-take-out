@@ -4,6 +4,7 @@ import com.sky.constant.JwtClaimsConstant;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
+import com.sky.dto.PasswordEditDTO;
 import com.sky.entity.Employee;
 import com.sky.properties.JwtProperties;
 import com.sky.result.PageResult;
@@ -14,6 +15,7 @@ import com.sky.vo.EmployeeLoginVO;
 import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -99,6 +101,11 @@ public class EmployeeController {
         employeeService.startOrStop(status,id);
         return Result.success();
     }
+    /**
+     * 根据id查询员工
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}")
     @ApiOperation("根据id查询员工")
     public Result<Employee> getById(@PathVariable Long id){
@@ -107,11 +114,25 @@ public class EmployeeController {
         return Result.success(employee);
     }
 
+    /**
+     * 编辑员工信息
+     * @param employeeDTO
+     * @return
+     */
     @PutMapping
     @ApiOperation("修改员工信息")
     public Result update(@RequestBody EmployeeDTO employeeDTO){
         log.info("修改员工信息：{}",employeeDTO);
         employeeService.update(employeeDTO);
         return Result.success();
+    }
+
+    @PutMapping("/editPassword")
+    @ApiOperation("修改员工密码")
+    public Result updatePassword(@RequestBody PasswordEditDTO passwordEditDTO){
+        log.info("修改员工密码：{}",passwordEditDTO);
+        employeeService.updatePassword(passwordEditDTO);
+        //退出登录
+        return Result.success("密码修改成功，请重新登录");
     }
 }
