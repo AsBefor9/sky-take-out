@@ -37,7 +37,7 @@
             <if test="categoryId != null and categoryId != ''">
                 and s.category_id = #{categoryId}
             </if>
-            <if test="status != null and status != ''">
+            <if test="status != null">
                 and s.status = #{status}
             </if>
         </where>
