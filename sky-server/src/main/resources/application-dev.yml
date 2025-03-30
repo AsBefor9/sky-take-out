@@ -10,6 +10,9 @@ sky:
     host: localhost
     port: 6379
     database: 0
+  wechat:
+    app-id: wx968797a550969678
+    secret: 80241b41a2f02e01944cc3fa557df012
 
   alioss:
     endpoint: oss-cn-beijing.aliyuncs.com
