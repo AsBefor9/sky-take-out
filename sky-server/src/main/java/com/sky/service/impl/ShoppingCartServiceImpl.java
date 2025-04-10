@@ -116,9 +116,6 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
     @Override
     public void clean() {
         Long userId = BaseContext.getCurrentId();
-        ShoppingCart shoppingCart = ShoppingCart.builder()
-                .userId(userId)
-                .build();
-        shoppingMapper.deleteByUserId(shoppingCart);
+        shoppingMapper.deleteByUserId(userId);
     }
 }
