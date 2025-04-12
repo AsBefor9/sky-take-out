@@ -1,6 +1,5 @@
 package com.sky.controller.user;
 
-import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.dto.OrdersPaymentDTO;
 import com.sky.dto.OrdersSubmitDTO;
 import com.sky.result.PageResult;
@@ -92,6 +91,19 @@ public class OrderController {
     public Result cancel(@PathVariable("id") Long id) {
         log.info("用户取消订单：{}", id);
         orderService.cancel(id);
+        return Result.success();
+    }
+
+    /**
+     * 用户催单
+     * @param id
+     * @return
+     */
+    @GetMapping("reminder/{id}")
+    @ApiOperation("用户催单")
+    public Result reminder(@PathVariable("id") Long id) {
+        log.info("用户催单：{}", id);
+        orderService.reminder(id);
         return Result.success();
     }
 }

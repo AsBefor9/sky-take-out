@@ -471,6 +471,31 @@ public class OrderServiceImpl implements OrderService {
     }
 
     /**
+     * 订单催单
+     * @param id
+     */
+    @Override
+    public void reminder(Long id) {
+        Orders ordersDB = orderMapper.getById(id);
+
+        if (ordersDB == null) {
+            throw new OrderBusinessException(MessageConstant.ORDER_NOT_FOUND);
+        }
+
+        Integer status = ordersDB.getStatus();
+        //只有订单状态为待接单或待派送可以催单
+        if (!status.equals(Orders.TO_BE_CONFIRMED) && !status.equals(Orders.CONFIRMED)) {
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        Map map = new HashMap();
+        map.put("type",2);
+        map.put("orderId",id);
+        map.put("content","订单号：" + ordersDB.getNumber());
+        //通过WebSocketServer发送消息给客户端
+        webSocketServer.sendToAllClient(JSON.toJSONString(map));
+    }
+
+    /**
      * 检查客户的收货地址是否超出配送范围
      * @param address
      */
