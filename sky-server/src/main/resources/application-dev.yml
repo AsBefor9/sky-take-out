@@ -13,6 +13,10 @@ sky:
   wechat:
     app-id: wx968797a550969678
     secret: 80241b41a2f02e01944cc3fa557df012
+  shop:
+    address: 湖南省长沙市开福区长沙学院
+  baidu:
+    ak: c2BPQPkNSaoxHZIab9XSgy9DM39wAkf7
 
   alioss:
     endpoint: oss-cn-beijing.aliyuncs.com
